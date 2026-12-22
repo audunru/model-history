@@ -1,3 +1,11 @@
+# [5.0.0](https://github.com/audunru/model-history/compare/v4.2.0...v5.0.0) (2026-12-22)
+
+* feat!: require PHP 8.4 ([#138](https://github.com/audunru/model-history/issues/138)) ([0986176](https://github.com/audunru/model-history/commit/0986176fd58999301f43b789d9d365606507fa40))
+
+### BREAKING CHANGES
+
+* PHP 8.4 is now the minimum required version.
+
 # [4.2.0](https://github.com/audunru/model-history/compare/v4.1.4...v4.2.0) (2026-11-13)
 
 
