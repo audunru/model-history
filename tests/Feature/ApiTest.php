@@ -3,6 +3,7 @@
 namespace audunru\ModelHistory\Tests\Feature;
 
 use audunru\ModelHistory\Tests\Models\Product;
+use audunru\ModelHistory\Tests\Models\ProductWithHiddenAttribute;
 use audunru\ModelHistory\Tests\Models\User;
 use audunru\ModelHistory\Tests\TestCase;
 use Carbon\Carbon;
@@ -135,6 +136,19 @@ class ApiTest extends TestCase
             ]);
 
         config(['model-history.record_changes_without_owner' => $original]);
+    }
+
+    public function test_it_returns_empty_objects_when_only_a_hidden_attribute_changes()
+    {
+        ProductWithHiddenAttribute::find($this->product->id)->update(['seller_phone' => 'Newer seller phone']);
+
+        $response = $this->json('GET', '/history');
+
+        // Assert the raw JSON, because decoded assertions do not see the difference between [] and {}.
+        $response
+            ->assertOk()
+            ->assertJsonCount(2, 'data')
+            ->assertSee('"changes":{"original":{},"updated":{}}', false);
     }
 
     public function test_it_changes_the_date_format()
