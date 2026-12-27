@@ -2,9 +2,11 @@
 
 namespace audunru\ModelHistory\Resources;
 
+use audunru\ModelHistory\Models\Change;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
+/** @mixin Change */
 class History extends JsonResource
 {
     /**
@@ -18,10 +20,14 @@ class History extends JsonResource
 
         return [
             'id' => $this->id,
+            /** @var array{original: array<string, mixed>, updated: array<string, mixed>} */
             'changes' => $this->changes,
             'owner' => [
+                /** @var int|string|null */
                 'id' => $this->owner?->id,
+                /** @var string|null */
                 'name' => $this->owner?->name,
+                /** @var string|null */
                 'email' => $this->owner?->email,
             ],
             'created_at' => $this->created_at->format($dateFormat),
