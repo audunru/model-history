@@ -1,3 +1,9 @@
+## [5.0.1](https://github.com/audunru/model-history/compare/v5.0.0...v5.0.1) (2026-12-27)
+
+### Bug Fixes
+
+* add types to History resource and Change model ([#141](https://github.com/audunru/model-history/issues/141)) ([fb4d9c0](https://github.com/audunru/model-history/commit/fb4d9c0c46f47bb005717e7b24819caf7355e3c1))
+
 # [5.0.0](https://github.com/audunru/model-history/compare/v4.2.0...v5.0.0) (2026-12-22)
 
 * feat!: require PHP 8.4 ([#138](https://github.com/audunru/model-history/issues/138)) ([0986176](https://github.com/audunru/model-history/commit/0986176fd58999301f43b789d9d365606507fa40))
