@@ -1,3 +1,9 @@
+## [5.0.2](https://github.com/audunru/model-history/compare/v5.0.1...v5.0.2) (2026-12-27)
+
+### Bug Fixes
+
+* return empty changes as objects in History resource ([#142](https://github.com/audunru/model-history/issues/142)) ([e4a9f15](https://github.com/audunru/model-history/commit/e4a9f156b71626ed64d9593732c192953c690b0f))
+
 ## [5.0.1](https://github.com/audunru/model-history/compare/v5.0.0...v5.0.1) (2026-12-27)
 
 ### Bug Fixes
