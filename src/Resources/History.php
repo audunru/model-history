@@ -21,7 +21,7 @@ class History extends JsonResource
         return [
             'id' => $this->id,
             /** @var array{original: array<string, mixed>, updated: array<string, mixed>} */
-            'changes' => $this->changes,
+            'changes' => array_map(fn (array $attributes) => $attributes ?: (object) [], $this->changes),
             'owner' => [
                 /** @var int|string|null */
                 'id' => $this->owner?->id,
